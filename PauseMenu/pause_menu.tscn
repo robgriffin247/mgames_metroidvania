@@ -17,6 +17,21 @@ height = 4
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
+[sub_resource type="Animation" id="Animation_q8wey"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_3pbqp"]
 resource_name = "default"
 length = 0.5
@@ -33,21 +48,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 0, 0.27983046, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_q8wey"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("TextureRect:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hy7yv"]
@@ -151,6 +151,7 @@ layout_mode = 0
 offset_left = 65.0
 offset_right = 116.0
 linked_scene = "uid://bm8g3go6yqvyb"
+entrances_right = Array[float]([2.6])
 entrances_bottom = Array[float]([2.6, 41.8])
 entrances_left = Array[float]([2.6])
 
@@ -167,8 +168,10 @@ entrances_top = Array[float]([2.6, 41.8])
 [node name="MapNode04" parent="Control/PauseScreen/Map" instance=ExtResource("2_ganop")]
 modulate = Color(1, 0.078431375, 0.5764706, 1)
 layout_mode = 0
+offset_left = 117.0
+offset_right = 129.0
 linked_scene = "uid://dmawky31cuugf"
-entrances_right = Array[float]([2.6])
+entrances_left = Array[float]([2.6])
 
 [node name="PlayerIndicator" type="Control" parent="Control/PauseScreen/Map"]
 unique_name_in_owner = true

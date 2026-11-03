@@ -85,12 +85,6 @@ script = ExtResource("1_7k27k")
 width = 2048
 metadata/_custom_type_script = "uid://fdaks3uswkq1"
 
-[node name="LevelTransition1" parent="." instance=ExtResource("4_cmcpr")]
-position = Vector2(-16, 224)
-size = 8
-target_scene = "uid://dmawky31cuugf"
-target_area_name = "LevelTransition1"
-
 [node name="LevelTransition2" parent="." instance=ExtResource("4_cmcpr")]
 position = Vector2(2032, 224)
 size = 8
