@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="MGames Metroidvania"
+config/name="Metroidvania Forge"
 run/main_scene="uid://dah2f0n5ko78"
 config/features=PackedStringArray("4.5", "Forward Plus")
 
@@ -20,6 +20,7 @@ SceneManager="*res://Global/SceneManager/scene_manager.tscn"
 SaveManager="*res://Global/save_manager.gd"
 MessageBus="*res://Global/message_bus.gd"
 PlayerHud="*res://Global/PlayerHUD/player_hud.tscn"
+Audio="*res://Global/Audio/audio.tscn"
 
 [display]
 

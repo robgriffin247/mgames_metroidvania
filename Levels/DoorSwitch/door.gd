@@ -17,6 +17,7 @@ func _ready() -> void:
 
 func _on_switch_activated() -> void:
 	animation_player.play("open")
+	Audio.play_spatial_sound(DOOR_CRASH_AUDIO, global_position)
 	return
 
 func _on_switch_is_open() -> void:

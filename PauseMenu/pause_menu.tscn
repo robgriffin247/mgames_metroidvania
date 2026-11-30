@@ -105,6 +105,7 @@ horizontal_alignment = 2
 
 [node name="PauseScreen" type="Control" parent="Control"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -140,7 +141,9 @@ offset_bottom = 176.0
 modulate = Color(0.13333334, 0.54509807, 0.13333334, 1)
 layout_mode = 0
 offset_left = 13.0
+offset_top = 23.0
 offset_right = 64.0
+offset_bottom = 30.0
 linked_scene = "uid://b36xnd7vbmdp7"
 entrances_right = Array[float]([2.6])
 entrances_left = Array[float]([2.6])
@@ -149,7 +152,9 @@ entrances_left = Array[float]([2.6])
 modulate = Color(0.13333334, 0.54509807, 0.13333334, 1)
 layout_mode = 0
 offset_left = 65.0
+offset_top = 23.0
 offset_right = 116.0
+offset_bottom = 30.0
 linked_scene = "uid://bm8g3go6yqvyb"
 entrances_right = Array[float]([2.6])
 entrances_bottom = Array[float]([2.6, 41.8])
@@ -159,9 +164,9 @@ entrances_left = Array[float]([2.6])
 modulate = Color(0.18431373, 0.30980393, 0.30980393, 1)
 layout_mode = 0
 offset_left = 65.0
-offset_top = 8.0
+offset_top = 31.0
 offset_right = 116.0
-offset_bottom = 15.0
+offset_bottom = 38.0
 linked_scene = "uid://ucfd8pu7ogkt"
 entrances_top = Array[float]([2.6, 41.8])
 
@@ -169,9 +174,23 @@ entrances_top = Array[float]([2.6, 41.8])
 modulate = Color(1, 0.078431375, 0.5764706, 1)
 layout_mode = 0
 offset_left = 117.0
+offset_top = 23.0
 offset_right = 129.0
+offset_bottom = 30.0
 linked_scene = "uid://dmawky31cuugf"
+entrances_right = Array[float]([2.8000002])
 entrances_left = Array[float]([2.6])
+
+[node name="MapNode05" parent="Control/PauseScreen/Map" instance=ExtResource("2_ganop")]
+modulate = Color(0.18431373, 0.30980393, 0.30980393, 1)
+layout_mode = 0
+offset_left = 130.0
+offset_top = 3.0
+offset_right = 153.0
+offset_bottom = 31.0
+linked_scene = "uid://cswq2k78ykp6f"
+entrances_top = Array[float]([8.2])
+entrances_left = Array[float]([23.4])
 
 [node name="PlayerIndicator" type="Control" parent="Control/PauseScreen/Map"]
 unique_name_in_owner = true
@@ -214,7 +233,6 @@ text = "System Settings
 
 [node name="SystemScreen" type="Control" parent="Control"]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -267,8 +285,8 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
-step = 0.1
-value = 1.0
+step = 0.05
+value = 0.5
 
 [node name="SFX" type="HBoxContainer" parent="Control/SystemScreen/VBoxContainer"]
 layout_mode = 2
@@ -283,8 +301,8 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
-step = 0.1
-value = 1.0
+step = 0.05
+value = 0.5
 
 [node name="UI" type="HBoxContainer" parent="Control/SystemScreen/VBoxContainer"]
 layout_mode = 2
@@ -300,5 +318,5 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
-step = 0.1
-value = 1.0
+step = 0.05
+value = 0.5

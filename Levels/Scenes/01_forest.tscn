@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://b36xnd7vbmdp7"]
+[gd_scene load_steps=22 format=4 uid="uid://b36xnd7vbmdp7"]
 
 [ext_resource type="Script" uid="uid://fdaks3uswkq1" path="res://General/Scripts/level_bounds.gd" id="1_7k27k"]
 [ext_resource type="TileSet" uid="uid://qh5ifq6mdokc" path="res://Levels/Tilesets/Forest.tres" id="2_cmcpr"]
@@ -7,6 +7,8 @@
 [ext_resource type="Material" uid="uid://cwao04xdql1bx" path="res://MaterialsShaders/FogFadeMaterial.tres" id="6_mxfbu"]
 [ext_resource type="Texture2D" uid="uid://bjuxaff13e7p3" path="res://Levels/Tilesets/Sprites/light_stream.jpg" id="6_rp5x3"]
 [ext_resource type="PackedScene" uid="uid://bnvagvthfp2j2" path="res://Player/player_spawn.tscn" id="7_mxfbu"]
+[ext_resource type="Script" uid="uid://deec4107t6v36" path="res://Global/Audio/Music/music_auto_trigger.gd" id="8_ycgcd"]
+[ext_resource type="AudioStream" uid="uid://jqvaw7moyjcn" path="res://Global/Audio/Music/Audio/forest_01.ogg" id="9_vxl3g"]
 
 [sub_resource type="Gradient" id="Gradient_rp5x3"]
 colors = PackedColorArray(0.82, 0.615, 0.63549995, 0.43529412, 1, 1, 1, 0)
@@ -84,6 +86,12 @@ z_index = 256
 script = ExtResource("1_7k27k")
 width = 2048
 metadata/_custom_type_script = "uid://fdaks3uswkq1"
+
+[node name="LevelTransition1" parent="." instance=ExtResource("4_cmcpr")]
+position = Vector2(-16, 224)
+size = 8
+target_scene = "uid://cswq2k78ykp6f"
+target_area_name = "LevelTransition2"
 
 [node name="LevelTransition2" parent="." instance=ExtResource("4_cmcpr")]
 position = Vector2(2032, 224)
@@ -375,3 +383,8 @@ speed_scale = 0.5
 randomness = 0.87
 visibility_rect = Rect2(-640, -100, 1280, 200)
 process_material = SubResource("ParticleProcessMaterial_6btpy")
+
+[node name="MusicAutoTrigger" type="Node" parent="."]
+script = ExtResource("8_ycgcd")
+track = ExtResource("9_vxl3g")
+metadata/_custom_type_script = "uid://deec4107t6v36"

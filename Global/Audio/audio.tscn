@@ -1,0 +1,33 @@
+[gd_scene load_steps=8 format=3 uid="uid://c18y3m2gg7pjb"]
+
+[ext_resource type="Script" uid="uid://btqww8cvc0jr4" path="res://Global/Audio/audio.gd" id="1_scsx3"]
+[ext_resource type="AudioStream" uid="uid://dnpp7jkiyht7h" path="res://Global/Audio/UIAudio/ui_bloop_audio.wav" id="2_0wilx"]
+[ext_resource type="AudioStream" uid="uid://cmc31b6je08ym" path="res://Global/Audio/UIAudio/ui_select_audio.wav" id="3_mia8f"]
+[ext_resource type="AudioStream" uid="uid://bwybwkkfkq467" path="res://Global/Audio/UIAudio/ui_woosh.wav" id="4_hflx8"]
+[ext_resource type="AudioStream" uid="uid://w26o3aav21vf" path="res://Global/Audio/UIAudio/ui_success_audio.wav" id="5_1h0tj"]
+[ext_resource type="AudioStream" uid="uid://dhes2vnvls76b" path="res://Global/Audio/UIAudio/ui_error_audio.wav" id="6_6nepl"]
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_l31tb"]
+polyphony = 16
+
+[node name="Audio" type="Node"]
+process_mode = 3
+script = ExtResource("1_scsx3")
+ui_focus_audio = ExtResource("2_0wilx")
+ui_select_audio = ExtResource("3_mia8f")
+ui_cancel_audio = ExtResource("4_hflx8")
+ui_success_audio = ExtResource("5_1h0tj")
+ui_error_audio = ExtResource("6_6nepl")
+
+[node name="Music1" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"Music"
+
+[node name="Music2" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"Music"
+
+[node name="UI" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamPolyphonic_l31tb")
+bus = &"UI"

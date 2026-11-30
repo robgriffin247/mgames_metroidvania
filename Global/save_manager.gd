@@ -9,10 +9,13 @@ var save_data : Dictionary
 var discovered_areas : Array = []
 var persistent_data : Dictionary = {}
 
+const CONFIG_PATH = "user://settings.cfg"
+
 func _ready() -> void:
 	SceneManager.scene_entered.connect(_on_scene_entered)
-
-
+	load_config()
+	return
+#region // save functions
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_F7:
@@ -58,7 +61,6 @@ func create_new_game_save(slot: int) -> void:
 	save_file.store_line(JSON.stringify(save_data))
 	save_file.close()
 	load_game(current_slot)
-
 
 func save_game() -> void:
 	var player : Player = get_tree().get_first_node_in_group("Player")
@@ -128,3 +130,30 @@ func _on_scene_entered( scene_uid: String ) -> void:
 		return
 	else:
 		discovered_areas.append(scene_uid)
+#endregion
+
+
+#region // config functions
+func save_config() -> void:
+	var config : ConfigFile = ConfigFile.new()
+	config.set_value("audio", "music", AudioServer.get_bus_volume_linear(2))
+	config.set_value("audio", "sfx", AudioServer.get_bus_volume_linear(3))
+	config.set_value("audio", "ui", AudioServer.get_bus_volume_linear(4))
+	config.save(CONFIG_PATH)
+	return
+
+func load_config() -> void:
+	var config : ConfigFile = ConfigFile.new()
+	var err = config.load(CONFIG_PATH)
+	if err != OK:
+		AudioServer.set_bus_volume_linear(2, 0.2)
+		AudioServer.set_bus_volume_linear(3, 0.6)
+		AudioServer.set_bus_volume_linear(4, 0.6)
+		save_config()
+		return
+	
+	AudioServer.set_bus_volume_linear(2, config.get_value("Audio", "music", 0.2))
+	AudioServer.set_bus_volume_linear(3, config.get_value("Audio", "sfx", 0.6))
+	AudioServer.set_bus_volume_linear(4, config.get_value("Audio", "ui", 0.6))
+	return
+#endregion

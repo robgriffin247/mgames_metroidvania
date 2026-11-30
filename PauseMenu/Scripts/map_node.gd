@@ -21,7 +21,7 @@ const NODE_COLOURS := {
 @export var entrances_bottom : Array[float] = []
 @export var entrances_left : Array[float] = []
 
-var indicator_offset := Vector2.ZERO
+@export_storage var indicator_offset := Vector2.ZERO
 
 
 func _ready() -> void:

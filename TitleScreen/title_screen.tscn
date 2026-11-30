@@ -1,9 +1,11 @@
-[gd_scene load_steps=9 format=4 uid="uid://dah2f0n5ko78"]
+[gd_scene load_steps=11 format=4 uid="uid://dah2f0n5ko78"]
 
 [ext_resource type="Script" uid="uid://cwpkb3q472c4o" path="res://TitleScreen/title_screen.gd" id="1_2e2ej"]
 [ext_resource type="TileSet" uid="uid://qh5ifq6mdokc" path="res://Levels/Tilesets/Forest.tres" id="1_xvftn"]
 [ext_resource type="PackedScene" uid="uid://chaa7drscqbdh" path="res://Levels/Props/animated_torch.tscn" id="2_ux371"]
 [ext_resource type="Texture2D" uid="uid://benqd85gdxblq" path="res://General/Sprites/metroidvania_logo.png" id="3_ux371"]
+[ext_resource type="Script" uid="uid://deec4107t6v36" path="res://Global/Audio/Music/music_auto_trigger.gd" id="5_skoes"]
+[ext_resource type="AudioStream" uid="uid://ci84figel87xr" path="res://Global/Audio/Music/Audio/title_01.ogg" id="6_0k6bx"]
 
 [sub_resource type="Animation" id="Animation_skoes"]
 length = 0.001
@@ -239,3 +241,8 @@ text = "Slot 2"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Slot 3"
+
+[node name="MusicAutoTrigger" type="Node" parent="."]
+script = ExtResource("5_skoes")
+track = ExtResource("6_0k6bx")
+metadata/_custom_type_script = "uid://deec4107t6v36"

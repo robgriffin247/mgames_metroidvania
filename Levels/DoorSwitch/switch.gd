@@ -29,6 +29,7 @@ func _on_body_exited(_body: Node2D) -> void:
 
 func _on_player_interacted(_player: Player) -> void:
 	SaveManager.persistent_data[unique_name()] = true
+	Audio.play_spatial_sound(DOOR_SWITCH_AUDIO, global_position)
 	activated.emit()
 	set_open()
 	return

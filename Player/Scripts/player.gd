@@ -52,6 +52,8 @@ var abilities : Dictionary = {
 }
 #endregion
 
+var saved_layer : int = 16
+
 func _ready() -> void:
 	if get_tree().get_first_node_in_group("Player") != self:
 		self.queue_free()
@@ -61,8 +63,21 @@ func _ready() -> void:
 	MessageBus.player_health_changed.emit(hp, max_hp)
 	MessageBus.player_healed.connect(_on_player_healed)
 	MessageBus.return_to_title_screen.connect(queue_free)
-	
+	saved_layer = collision_layer
+	SceneManager.load_scene_started.connect(_on_load_scene_started)
+	SceneManager.load_scene_finished.connect(_on_load_scene_finished)
+	return
 
+func _on_load_scene_started() -> void:
+	saved_layer = collision_layer
+	set_deferred("collision_layer", 0)
+	return
+
+func _on_load_scene_finished() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	set_deferred("collision_layer", saved_layer)
+	return
 
 func _process(delta: float) -> void:
 	update_direction()

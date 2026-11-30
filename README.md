@@ -4,7 +4,11 @@
 - dynamic map building (currently have to manually add an position nodes; should be possibly to iterate through level and build the map automatically using the transitions as anchor points showing how each map connects)
 - build more levels
 
+
 # Bugs
+
+- Level transition position; going 01.1 to 05.2 for example, player position is wrong
+- Transitions; player position may land them in a killzone or on an enemy etc (see area2d in levels 02 and 03)
 
 - HP bar on start not full
 	- **Claude feedback:**

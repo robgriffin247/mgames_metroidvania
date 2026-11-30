@@ -29,7 +29,8 @@ func _ready() -> void:
 	load_slot_1_button.pressed.connect(on_load_game_pressed.bind(0))
 	load_slot_2_button.pressed.connect(on_load_game_pressed.bind(1))
 	load_slot_3_button.pressed.connect(on_load_game_pressed.bind(2))
-
+	
+	Audio.setup_button_audio(self)
 
 func show_main_menu() -> void:
 	main_menu.visible = true

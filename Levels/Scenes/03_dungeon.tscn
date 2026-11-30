@@ -1,27 +1,28 @@
-[gd_scene load_steps=11 format=4 uid="uid://ucfd8pu7ogkt"]
+[gd_scene load_steps=12 format=4 uid="uid://ucfd8pu7ogkt"]
 
 [ext_resource type="Script" uid="uid://fdaks3uswkq1" path="res://General/Scripts/level_bounds.gd" id="1_32aka"]
 [ext_resource type="TileSet" uid="uid://qh5ifq6mdokc" path="res://Levels/Tilesets/Forest.tres" id="2_rqkr2"]
 [ext_resource type="PackedScene" uid="uid://bnvagvthfp2j2" path="res://Player/player_spawn.tscn" id="3_33krt"]
 [ext_resource type="PackedScene" uid="uid://k50d0e07i54w" path="res://Levels/LevelTransition/level_transition.tscn" id="4_33krt"]
 [ext_resource type="PackedScene" uid="uid://chaa7drscqbdh" path="res://Levels/Props/animated_torch.tscn" id="4_rqkr2"]
-[ext_resource type="Material" uid="uid://cwao04xdql1bx" path="res://MaterialsShaders/FogFadeMaterial.tres" id="6_33krt"]
 [ext_resource type="Texture2D" uid="uid://bjuxaff13e7p3" path="res://Levels/Tilesets/Sprites/light_stream.jpg" id="6_bvm6m"]
+[ext_resource type="Script" uid="uid://deec4107t6v36" path="res://Global/Audio/Music/music_auto_trigger.gd" id="7_48fmh"]
+[ext_resource type="AudioStream" uid="uid://dnnwg5tipb20j" path="res://Global/Audio/Music/Audio/dungeon_01.ogg" id="8_vg4ob"]
 
-[sub_resource type="Gradient" id="Gradient_1fgoe"]
+[sub_resource type="Gradient" id="Gradient_gwpg6"]
 offsets = PackedFloat32Array(0.61811024, 0.72047246)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_w1bbs"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8o1jc"]
 frequency = 0.0061
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rgkp5"]
-noise = SubResource("FastNoiseLite_w1bbs")
-color_ramp = SubResource("Gradient_1fgoe")
+noise = SubResource("FastNoiseLite_8o1jc")
+color_ramp = SubResource("Gradient_gwpg6")
 seamless = true
 seamless_blend_skirt = 0.522
 
-[node name="Level" type="Node2D"]
+[node name="Level3" type="Node2D"]
 
 [node name="LevelBounds" type="Node2D" parent="."]
 z_index = 256
@@ -88,15 +89,14 @@ position = Vector2(1920, 224)
 
 [node name="Foreground" type="Node2D" parent="."]
 
-[node name="Fog" type="Parallax2D" parent="Foreground"]
+[node name="Smoke" type="Parallax2D" parent="Foreground"]
 scroll_scale = Vector2(1.3, 1)
 repeat_size = Vector2(512, 0)
 autoscroll = Vector2(-24, 0)
 repeat_times = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="Foreground/Fog"]
+[node name="Sprite2D" type="Sprite2D" parent="Foreground/Smoke"]
 modulate = Color(0, 0, 0, 0.6666667)
-material = ExtResource("6_33krt")
 position = Vector2(480, 72)
 texture = SubResource("NoiseTexture2D_rgkp5")
 
@@ -120,3 +120,8 @@ offset = Vector2(0, 256)
 color = Color(0.23444764, 0.27416864, 0.3099175, 1)
 energy = 1.15
 blend_mode = 2
+
+[node name="MusicAutoTrigger" type="Node" parent="."]
+script = ExtResource("7_48fmh")
+track = ExtResource("8_vg4ob")
+metadata/_custom_type_script = "uid://deec4107t6v36"
