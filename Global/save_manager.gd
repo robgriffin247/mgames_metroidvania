@@ -10,6 +10,9 @@ var discovered_areas : Array = []
 var persistent_data : Dictionary = {}
 
 const CONFIG_PATH = "user://settings.cfg"
+const DEFAULT_MUSIC_VOLUME : float = 0.3
+const DEFAULT_SFX_VOLUME : float = 0.7
+const DEFAULT_UI_VOLUME : float = 0.4
 
 func _ready() -> void:
 	SceneManager.scene_entered.connect(_on_scene_entered)
@@ -146,14 +149,14 @@ func load_config() -> void:
 	var config : ConfigFile = ConfigFile.new()
 	var err = config.load(CONFIG_PATH)
 	if err != OK:
-		AudioServer.set_bus_volume_linear(2, 0.2)
-		AudioServer.set_bus_volume_linear(3, 0.6)
-		AudioServer.set_bus_volume_linear(4, 0.6)
+		AudioServer.set_bus_volume_linear(2, DEFAULT_MUSIC_VOLUME)
+		AudioServer.set_bus_volume_linear(3, DEFAULT_SFX_VOLUME)
+		AudioServer.set_bus_volume_linear(4, DEFAULT_UI_VOLUME)
 		save_config()
 		return
 	
-	AudioServer.set_bus_volume_linear(2, config.get_value("Audio", "music", 0.2))
-	AudioServer.set_bus_volume_linear(3, config.get_value("Audio", "sfx", 0.6))
-	AudioServer.set_bus_volume_linear(4, config.get_value("Audio", "ui", 0.6))
+	AudioServer.set_bus_volume_linear(2, config.get_value("audio", "music", DEFAULT_MUSIC_VOLUME))
+	AudioServer.set_bus_volume_linear(3, config.get_value("audio", "sfx", DEFAULT_SFX_VOLUME))
+	AudioServer.set_bus_volume_linear(4, config.get_value("audio", "ui", DEFAULT_UI_VOLUME))
 	return
 #endregion

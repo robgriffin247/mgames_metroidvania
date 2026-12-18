@@ -5,6 +5,7 @@ func init() -> void:
 	pass
 
 func enter() -> void:
+	VisualEffects.jump_dust(player.global_position)
 	player.animation_player.play("jump")
 	player.animation_player.pause()
 	player.velocity.y = -player.jump_velocity
@@ -20,11 +21,11 @@ func exit() -> void:
 	
 
 func handle_input(event: InputEvent) -> PlayerState:
+	if event.is_action_pressed("attack"):
+		return attack
 	# Variable height jump; if jump released before peak, slow player and enter fall
-	if event.is_action_released("jump"):
-		player.velocity.y *= 0.65
-		if player.velocity.y >= 0:
-			return fall		
+	elif event.is_action_released("jump"):
+		return fall		
 	return next_state
 
 

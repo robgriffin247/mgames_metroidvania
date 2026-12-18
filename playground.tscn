@@ -1,102 +1,101 @@
-[gd_scene load_steps=9 format=3 uid="uid://bljnt6epo7gus"]
+[gd_scene load_steps=14 format=4 uid="uid://8lidg4hqe43w"]
 
-[ext_resource type="PackedScene" uid="uid://b0yr1gxchtey1" path="res://Player/player.tscn" id="1_rupst"]
+[ext_resource type="TileSet" uid="uid://qh5ifq6mdokc" path="res://Levels/Tilesets/Forest.tres" id="1_is3ju"]
+[ext_resource type="PackedScene" uid="uid://bnvagvthfp2j2" path="res://Player/player_spawn.tscn" id="2_o00ia"]
+[ext_resource type="PackedScene" uid="uid://k50d0e07i54w" path="res://Levels/LevelTransition/level_transition.tscn" id="4_ynsuh"]
+[ext_resource type="PackedScene" uid="uid://co8w6ps8meo3" path="res://Levels/Props/animated_plant.tscn" id="5_4bqqs"]
+[ext_resource type="Script" uid="uid://fdaks3uswkq1" path="res://General/Scripts/level_bounds.gd" id="5_o00ia"]
+[ext_resource type="PackedScene" uid="uid://buwsahtjea386" path="res://Levels/Props/TestDummies/test_dummy.tscn" id="6_4bqqs"]
+[ext_resource type="Script" uid="uid://deec4107t6v36" path="res://Global/Audio/Music/music_auto_trigger.gd" id="7_v7dth"]
+[ext_resource type="AudioStream" uid="uid://jqvaw7moyjcn" path="res://Global/Audio/Music/Audio/forest_01.ogg" id="8_pi42a"]
+[ext_resource type="Material" uid="uid://cwao04xdql1bx" path="res://MaterialsShaders/FogFadeMaterial.tres" id="9_h1jm5"]
+[ext_resource type="PackedScene" uid="uid://klbxwvulshdt" path="res://Levels/Props/breakable_wooden_crate.tscn" id="9_pio1y"]
 
-[sub_resource type="Gradient" id="Gradient_rupst"]
-offsets = PackedFloat32Array(0.6666667, 1)
-colors = PackedColorArray(0, 0, 0.7294118, 1, 1, 1, 1, 1)
+[sub_resource type="Gradient" id="Gradient_6btpy"]
+offsets = PackedFloat32Array(0.4606299, 0.9094488)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_wt17y"]
-gradient = SubResource("Gradient_rupst")
-height = 16
-fill_from = Vector2(0, 1)
-fill_to = Vector2(0, 0)
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ye3qp"]
+frequency = 0.0061
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_m8u5f"]
-size = Vector2(64, 16)
-
-[sub_resource type="Gradient" id="Gradient_edjgo"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_rupst"]
-gradient = SubResource("Gradient_edjgo")
-width = 32
-height = 32
-fill_to = Vector2(1, 0.74766356)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_edjgo"]
-size = Vector2(32, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rupst"]
-size = Vector2(32, 32)
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_te8jg"]
+height = 128
+noise = SubResource("FastNoiseLite_ye3qp")
+color_ramp = SubResource("Gradient_6btpy")
+seamless = true
+normalize = false
+seamless_blend_skirt = 0.522
 
 [node name="Playground" type="Node2D"]
 
-[node name="Platform" type="Sprite2D" parent="."]
-position = Vector2(229, 158)
-texture = SubResource("GradientTexture2D_wt17y")
+[node name="PlayerSpawn" parent="." instance=ExtResource("2_o00ia")]
+position = Vector2(0, -72)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Platform"]
-collision_layer = 2
+[node name="LevelBounds" type="Node2D" parent="."]
+z_index = 256
+position = Vector2(-144, -224)
+script = ExtResource("5_o00ia")
+width = 544
+height = 302
+metadata/_custom_type_script = "uid://fdaks3uswkq1"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform/StaticBody2D"]
-shape = SubResource("RectangleShape2D_m8u5f")
-one_way_collision = true
+[node name="MusicAutoTrigger" type="Node" parent="."]
+script = ExtResource("7_v7dth")
+track = ExtResource("8_pi42a")
+metadata/_custom_type_script = "uid://deec4107t6v36"
 
-[node name="Ground" type="Node2D" parent="."]
+[node name="LevelTransition1" parent="." instance=ExtResource("4_ynsuh")]
+position = Vector2(-160, 0)
+size = 7
+target_scene = "uid://8lidg4hqe43w"
+target_area_name = "LevelTransition2"
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground"]
-position = Vector2(243, 262.25)
-scale = Vector2(16.3125, 1.4531246)
-texture = SubResource("GradientTexture2D_rupst")
+[node name="LevelTransition2" parent="." instance=ExtResource("4_ynsuh")]
+position = Vector2(384, 0)
+size = 5
+location = 1
+target_scene = "uid://8lidg4hqe43w"
+target_area_name = "LevelTransition1"
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Ground/Sprite2D"]
+[node name="BackLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAD7//n/AAAdAAcAAAD7//r/AAAdAAgAAAD7//v/AAAdAAkAAAD7//z/AAAdAAoAAAD7//3/AAAdAAsAAAD7//7/AAAdAAwAAAD7////AAAdAA0AAAD7/wAAAAAdAA4AAAD7/wEAAAAdAA8AAAD8//n/AAAdAAcAAAD8//r/AAAdAAgAAAD8//v/AAAdAAkAAAD8//z/AAAdAAoAAAD8//3/AAAdAAsAAAD8//7/AAAdAAwAAAD8////AAAdAA0AAAD8/wAAAAAdAA4AAAD8/wEAAAAdAA8AAAD9//n/AAAdAAcAAAD9//r/AAAdAAgAAAD9//v/AAAdAAkAAAD9//z/AAAdAAoAAAD9//3/AAAdAAsAAAD9//7/AAAdAAwAAAD9////AAAdAA0AAAD9/wAAAAAdAA4AAAD9/wEAAAAdAA8AAAD+//n/AAAdAAcAAAD+//r/AAAdAAgAAAD+//v/AAAdAAkAAAD+//z/AAAdAAoAAAD+//3/AAAdAAsAAAD+//7/AAAdAAwAAAD+////AAAdAA0AAAD+/wAAAAAdAA4AAAD+/wEAAAAdAA8AAAD///n/AAAdAAcAAAD///r/AAAdAAgAAAD///v/AAAdAAkAAAD///z/AAAdAAoAAAD///3/AAAdAAsAAAD///7/AAAdAAwAAAD/////AAAdAA0AAAD//wAAAAAdAA4AAAD//wEAAAAdAA8AAAAAAPn/AAAdAAcAAAAAAPr/AAAdAAgAAAAAAPv/AAAdAAkAAAAAAPz/AAAdAAoAAAAAAP3/AAAdAAsAAAAAAP7/AAAdAAwAAAAAAP//AAAdAA0AAAAAAAAAAAAdAA4AAAAAAAEAAAAdAA8AAAABAPn/AAAdAAcAAAABAPr/AAAdAAgAAAABAPv/AAAdAAkAAAABAPz/AAAdAAoAAAABAP3/AAAdAAsAAAABAP7/AAAdAAwAAAABAP//AAAdAA0AAAABAAAAAAAdAA4AAAABAAEAAAAdAA8AAAACAPn/AAAdAAcAAAACAPr/AAAdAAgAAAACAPv/AAAdAAkAAAACAPz/AAAdAAoAAAACAP3/AAAdAAsAAAACAP7/AAAdAAwAAAACAP//AAAdAA0AAAACAAAAAAAdAA4AAAACAAEAAAAdAA8AAAADAPn/AAAdAAcAAAADAPr/AAAdAAgAAAADAPv/AAAdAAkAAAADAPz/AAAdAAoAAAADAP3/AAAdAAsAAAADAP7/AAAdAAwAAAADAP//AAAdAA0AAAADAAAAAAAdAA4AAAADAAEAAAAdAA8AAAAEAPn/AAAdAAcAAAAEAPr/AAAdAAgAAAAEAPv/AAAdAAkAAAAEAPz/AAAdAAoAAAAEAP3/AAAdAAsAAAAEAP7/AAAdAAwAAAAEAP//AAAdAA0AAAAEAAAAAAAdAA4AAAAEAAEAAAAdAA8AAAAFAPn/AAAdAAcAAAAFAPr/AAAdAAgAAAAFAPv/AAAdAAkAAAAFAPz/AAAdAAoAAAAFAP3/AAAdAAsAAAAFAP7/AAAdAAwAAAAFAP//AAAdAA0AAAAFAAAAAAAdAA4AAAAFAAEAAAAdAA8AAAAGAPn/AAAdAAcAAAAGAPr/AAAdAAgAAAAGAPv/AAAdAAkAAAAGAPz/AAAdAAoAAAAGAP3/AAAdAAsAAAAGAP7/AAAdAAwAAAAGAP//AAAdAA0AAAAGAAAAAAAdAA4AAAAGAAEAAAAdAA8AAAAHAPn/AAAdAAcAAAAHAPr/AAAdAAgAAAAHAPv/AAAdAAkAAAAHAPz/AAAdAAoAAAAHAP3/AAAdAAsAAAAHAP7/AAAdAAwAAAAHAP//AAAdAA0AAAAHAAAAAAAdAA4AAAAHAAEAAAAdAA8AAAAIAPn/AAAdAAcAAAAIAPr/AAAdAAgAAAAIAPv/AAAdAAkAAAAIAPz/AAAdAAoAAAAIAP3/AAAdAAsAAAAIAP7/AAAdAAwAAAAIAP//AAAdAA0AAAAIAAAAAAAdAA4AAAAIAAEAAAAdAA8AAAAJAPn/AAAdAAcAAAAJAPr/AAAdAAgAAAAJAPv/AAAdAAkAAAAJAPz/AAAdAAoAAAAJAP3/AAAdAAsAAAAJAP7/AAAdAAwAAAAJAP//AAAdAA0AAAAJAAAAAAAdAA4AAAAJAAEAAAAdAA8AAAAKAPn/AAAdAAcAAAAKAPr/AAAdAAgAAAAKAPv/AAAdAAkAAAAKAPz/AAAdAAoAAAAKAP3/AAAdAAsAAAAKAP7/AAAdAAwAAAAKAP//AAAdAA0AAAAKAAAAAAAdAA4AAAAKAAEAAAAdAA8AAAALAPn/AAAdAAcAAAALAPr/AAAdAAgAAAALAPv/AAAdAAkAAAALAPz/AAAdAAoAAAALAP3/AAAdAAsAAAALAP7/AAAdAAwAAAALAP//AAAdAA0AAAALAAAAAAAdAA4AAAALAAEAAAAdAA8AAAA=")
+tile_set = ExtResource("1_is3ju")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Sprite2D/StaticBody2D"]
-shape = SubResource("RectangleShape2D_edjgo")
+[node name="PlatformLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAD7//3/AAARAAYAAAD8//3/AAASAAYAAAD9//3/AAATAAYAAAAEAP7/AAAVAA0AAAAEAP//AAAVAA4AAAAEAAAAAAAVAA8AAAAFAP7/AAAWAA0AAAAFAP//AAAWAA4AAAAFAAAAAAAWAA8AAAADAP7/AAAVAA0AAAADAP//AAAVAA4AAAADAAAAAAAVAA8AAAACAP7/AAAUAA0AAAACAP//AAAUAA4AAAACAAAAAAAUAA8AAAABAP7/AAATAA0AAAABAP//AAATAA4AAAABAAAAAAATAA8AAAA=")
+tile_set = ExtResource("1_is3ju")
 
-[node name="Sprite2D5" type="Sprite2D" parent="Ground"]
-position = Vector2(316, 113.999985)
-scale = Vector2(1.5624993, 0.31250006)
-texture = SubResource("GradientTexture2D_rupst")
+[node name="MidLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAD7/wAAAAACAAAAAAD7/wEAAAACAAEAAAD7/wIAAAACAAIAAAD8/wAAAAACAAAAAAD8/wEAAAACAAEAAAD8/wIAAAACAAIAAAD9/wAAAAACAAAAAAD9/wEAAAACAAEAAAD9/wIAAAACAAIAAAD+/wAAAAACAAAAAAD+/wEAAAACAAEAAAD+/wIAAAACAAIAAAD//wAAAAACAAAAAAD//wEAAAACAAEAAAD//wIAAAACAAIAAAAAAAAAAAACAAAAAAAAAAEAAAACAAEAAAAAAAIAAAACAAIAAAABAAAAAAACAAAAAAABAAEAAAACAAEAAAABAAIAAAACAAIAAAACAAAAAAACAAAAAAACAAEAAAACAAEAAAACAAIAAAACAAIAAAADAAAAAAACAAAAAAADAAEAAAACAAEAAAADAAIAAAACAAIAAAAEAAAAAAACAAAAAAAEAAEAAAACAAEAAAAEAAIAAAACAAIAAAAFAAAAAAACAAAAAAAFAAEAAAACAAEAAAAFAAIAAAACAAIAAAAGAAAAAAACAAAAAAAGAAEAAAACAAEAAAAGAAIAAAACAAIAAAAHAAAAAAACAAAAAAAHAAEAAAACAAEAAAAHAAIAAAACAAIAAAAIAAAAAAACAAAAAAAIAAEAAAACAAEAAAAIAAIAAAACAAIAAAAJAAAAAAACAAAAAAAJAAEAAAACAAEAAAAJAAIAAAACAAIAAAAKAAAAAAACAAAAAAAKAAEAAAACAAEAAAAKAAIAAAACAAIAAAALAAAAAAACAAAAAAALAAEAAAACAAEAAAALAAIAAAACAAIAAAA=")
+tile_set = ExtResource("1_is3ju")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Ground/Sprite2D5"]
+[node name="Props" type="Node2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Sprite2D5/StaticBody2D"]
-shape = SubResource("RectangleShape2D_rupst")
+[node name="AnimatedPlant" parent="Props" instance=ExtResource("5_4bqqs")]
+position = Vector2(236, 8)
 
-[node name="Sprite2D3" type="Sprite2D" parent="Ground"]
-position = Vector2(484, 223)
-scale = Vector2(2.3750002, 3.7539065)
-texture = SubResource("GradientTexture2D_rupst")
+[node name="AnimatedPlant2" parent="Props" instance=ExtResource("5_4bqqs")]
+position = Vector2(258, 10)
+scale = Vector2(-1, 1)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Ground/Sprite2D3"]
+[node name="BreakableWoodenCrate" parent="Props" instance=ExtResource("9_pio1y")]
+position = Vector2(138, -75)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Sprite2D3/StaticBody2D"]
-shape = SubResource("RectangleShape2D_edjgo")
+[node name="TestDummy" parent="Props" instance=ExtResource("6_4bqqs")]
+position = Vector2(104, 5)
+base_wobble_angle = 10.0
 
-[node name="Sprite2D4" type="Sprite2D" parent="Ground"]
-position = Vector2(64, 208)
-scale = Vector2(2, 2)
-texture = SubResource("GradientTexture2D_rupst")
+[node name="Foreground" type="Node2D" parent="."]
+z_index = 10
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Ground/Sprite2D4"]
+[node name="Fog" type="Parallax2D" parent="Foreground"]
+scroll_scale = Vector2(1.3, 1)
+repeat_size = Vector2(512, 0)
+autoscroll = Vector2(-8, 0)
+repeat_times = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Sprite2D4/StaticBody2D"]
-shape = SubResource("RectangleShape2D_edjgo")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Ground"]
-position = Vector2(390.42218, 241.63629)
-rotation = -0.46171454
-scale = Vector2(5.35551, 2.8252504)
-texture = SubResource("GradientTexture2D_rupst")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Ground/Sprite2D2"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Sprite2D2/StaticBody2D"]
-scale = Vector2(0.99999994, 0.99999994)
-shape = SubResource("RectangleShape2D_edjgo")
-
-[node name="Player" parent="." instance=ExtResource("1_rupst")]
-position = Vector2(140, 183)
+[node name="Sprite2D" type="Sprite2D" parent="Foreground/Fog"]
+modulate = Color(1, 1, 1, 0.54509807)
+material = ExtResource("9_h1jm5")
+position = Vector2(488, 16)
+texture = SubResource("NoiseTexture2D_te8jg")

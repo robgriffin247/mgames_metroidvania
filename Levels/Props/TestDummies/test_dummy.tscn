@@ -1,0 +1,47 @@
+[gd_scene load_steps=11 format=3 uid="uid://buwsahtjea386"]
+
+[ext_resource type="Script" uid="uid://c8au5k4iixoms" path="res://Levels/Props/TestDummies/test_dummy.gd" id="1_qk0wx"]
+[ext_resource type="Script" uid="uid://d0rvbx67p2ijg" path="res://Global/VisualEffects/HitParticles/hit_particle_settings.gd" id="2_5g5rv"]
+[ext_resource type="Script" uid="uid://cs3q7tcoh6lax" path="res://General/Scripts/damage_area.gd" id="2_mcn3k"]
+[ext_resource type="Resource" uid="uid://dmwkeyci0h1s6" path="res://Global/VisualEffects/HitParticles/HitParticleSettings/hit_wood_small.tres" id="3_ur8lr"]
+[ext_resource type="Resource" uid="uid://dneidn1vlg1au" path="res://Global/VisualEffects/HitParticles/HitParticleSettings/hit_wood_medium.tres" id="4_ur8lr"]
+[ext_resource type="AudioStream" uid="uid://do3ckaw14hwl7" path="res://General/Audio/hit.wav" id="6_kvidf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1cx0k"]
+size = Vector2(14, 30)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5g5rv"]
+load_path = "res://.godot/imported/props_destructible.png-94b6e070b6adc4a1ef09bf3b794e5978.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur8lr"]
+atlas = SubResource("CompressedTexture2D_5g5rv")
+region = Rect2(17, 10, 14, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvidf"]
+atlas = SubResource("CompressedTexture2D_5g5rv")
+region = Rect2(16, 51, 16, 12)
+
+[node name="TestDummy" type="Node2D"]
+script = ExtResource("1_qk0wx")
+particles = Array[ExtResource("2_5g5rv")]([ExtResource("3_ur8lr"), ExtResource("4_ur8lr")])
+
+[node name="DamageArea" type="Area2D" parent="."]
+collision_layer = 96
+collision_mask = 0
+script = ExtResource("2_mcn3k")
+audio = ExtResource("6_kvidf")
+metadata/_custom_type_script = "uid://cs3q7tcoh6lax"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea"]
+position = Vector2(0, -33)
+shape = SubResource("RectangleShape2D_1cx0k")
+debug_color = Color(0, 0.6, 0.69803923, 0.07450981)
+
+[node name="BodySprite" type="Sprite2D" parent="."]
+position = Vector2(0, -10)
+texture = SubResource("AtlasTexture_ur8lr")
+offset = Vector2(0, -19)
+
+[node name="BaseSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -6)
+texture = SubResource("AtlasTexture_kvidf")

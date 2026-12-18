@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://cp4i8ydwkit03"]
+[gd_scene load_steps=9 format=3 uid="uid://cp4i8ydwkit03"]
 
 [ext_resource type="Texture2D" uid="uid://34ll4aob2hod" path="res://Global/PlayerHUD/health_bar_frame.png" id="1_fs8pr"]
 [ext_resource type="Script" uid="uid://b3nrxelo0hivp" path="res://Global/PlayerHUD/player_hud.gd" id="1_rfxiu"]
+[ext_resource type="Resource" uid="uid://buj26t5vvapsj" path="res://Global/VisualEffects/HitParticles/HitParticleSettings/hit_magic_blue.tres" id="3_p5vnc"]
 
 [sub_resource type="Gradient" id="Gradient_dfpeh"]
 offsets = PackedFloat32Array(0)
@@ -16,6 +17,22 @@ colors = PackedColorArray(0.38039216, 0.101960786, 0.101960786, 1, 0.8627451, 0.
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_p5vnc"]
 gradient = SubResource("Gradient_rfxiu")
+
+[sub_resource type="GDScript" id="GDScript_rfxiu"]
+script/source = "class_name TestDust extends Button
+
+@export var particle_settings : HitParticleSettings
+
+func _ready() -> void:
+	pressed.connect(on_pressed)
+	return
+
+
+func on_pressed() -> void:
+	var player : Player =  get_tree().get_first_node_in_group(\"Player\")
+	#VisualEffects.camera_shake(3.0)
+	VisualEffects.hit_particles(player.global_position, Vector2(0, -1), particle_settings)
+"
 
 [node name="PlayerHud" type="CanvasLayer"]
 process_mode = 3
@@ -65,3 +82,14 @@ value = 20.0
 nine_patch_stretch = true
 texture_under = SubResource("GradientTexture2D_fs8pr")
 texture_progress = SubResource("GradientTexture2D_p5vnc")
+
+[node name="Button" type="Button" parent="Control"]
+visible = false
+layout_mode = 0
+offset_left = 392.0
+offset_top = 8.0
+offset_right = 469.0
+offset_bottom = 31.0
+text = "Test VFX"
+script = SubResource("GDScript_rfxiu")
+particle_settings = ExtResource("3_p5vnc")

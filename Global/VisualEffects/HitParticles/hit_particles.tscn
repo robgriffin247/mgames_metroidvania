@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://d10hx33h2qqoa"]
+
+[ext_resource type="Script" uid="uid://dn32halvey3h8" path="res://Global/VisualEffects/HitParticles/hit_particles.gd" id="1_d3dye"]
+
+[sub_resource type="Curve" id="Curve_3ixnp"]
+_data = [Vector2(0.56914896, 0.97752815), 0.0, -0.06888115, 0, 0, Vector2(0.79787236, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_d3dye"]
+curve = SubResource("Curve_3ixnp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3ixnp"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(8, 8, 1)
+spread = 90.0
+initial_velocity_min = 75.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 150, 0)
+alpha_curve = SubResource("CurveTexture_d3dye")
+
+[node name="HitParticles" type="GPUParticles2D"]
+z_index = 2
+emitting = false
+one_shot = true
+explosiveness = 0.91
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_3ixnp")
+script = ExtResource("1_d3dye")

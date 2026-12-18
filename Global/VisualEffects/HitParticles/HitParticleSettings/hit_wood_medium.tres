@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="HitParticleSettings" load_steps=4 format=3 uid="uid://dneidn1vlg1au"]
+
+[ext_resource type="Script" uid="uid://d0rvbx67p2ijg" path="res://Global/VisualEffects/HitParticles/hit_particle_settings.gd" id="1_s3yf3"]
+[ext_resource type="Texture2D" uid="uid://d3txtmy00qqtt" path="res://General/Sprites/props_destructible.png" id="2_ufk30"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8iri"]
+atlas = ExtResource("2_ufk30")
+region = Rect2(120, 12, 4, 4)
+
+[resource]
+script = ExtResource("1_s3yf3")
+texture = SubResource("AtlasTexture_s8iri")
+metadata/_custom_type_script = "uid://d0rvbx67p2ijg"

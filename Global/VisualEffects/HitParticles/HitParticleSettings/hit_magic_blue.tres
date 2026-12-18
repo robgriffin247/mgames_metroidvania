@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="HitParticleSettings" load_steps=4 format=3 uid="uid://buj26t5vvapsj"]
+
+[ext_resource type="Script" uid="uid://d0rvbx67p2ijg" path="res://Global/VisualEffects/HitParticles/hit_particle_settings.gd" id="1_xfurt"]
+
+[sub_resource type="Gradient" id="Gradient_xfurt"]
+offsets = PackedFloat32Array(0.5959596, 0.7171717, 0.9174757)
+colors = PackedColorArray(1, 1, 1, 0.6862745, 1, 1, 1, 0.8784314, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6s23n"]
+gradient = SubResource("Gradient_xfurt")
+width = 12
+height = 12
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.7, 0.3)
+
+[resource]
+script = ExtResource("1_xfurt")
+amount = 35
+color = Color(0, 4.85977, 4.991068, 1)
+texture = SubResource("GradientTexture2D_6s23n")
+metadata/_custom_type_script = "uid://d0rvbx67p2ijg"

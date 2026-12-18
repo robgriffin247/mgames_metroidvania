@@ -23,6 +23,8 @@ var previous_state : PlayerState :
 @onready var collision_crouch: CollisionShape2D = $CollisionCrouch
 @onready var one_way_platform_shape_cast: ShapeCast2D = $OneWayPlatformShapeCast
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var attack_area: AttackArea = %AttackArea
+@onready var attack_sprite: Sprite2D = $Sprite2D/AttackSprite2D
 #endregion
 
 #region /// Standard variables
@@ -90,7 +92,10 @@ func _physics_process(delta: float) -> void:
 	change_state(current_state.physics_process(delta))
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact"):
+	if event.is_action_released("jump") and velocity.y < 0:
+		velocity.y *= 0.75
+		
+	elif event.is_action_pressed("interact"):
 		MessageBus.player_interacted.emit(self)
 	
 	elif event.is_action_pressed("pause"):
@@ -145,11 +150,17 @@ func update_direction() -> void:
 	direction = Vector2(x_axis, y_axis)
 	
 	if previous_direction.x != direction.x:
+		attack_area.flip(direction.x)
 		if direction.x < 0:
 			sprite.flip_h = true
+			attack_sprite.flip_h = true
+			attack_sprite.position.x = -abs(attack_sprite.position.x)
 		elif direction.x > 0:
 			sprite.flip_h = false
-
+			attack_sprite.flip_h = false
+			attack_sprite.position.x = abs(attack_sprite.position.x)
+			
+	return
 
 func add_debug_indicator(color: Color = Color.RED) -> void:
 	var d : Node2D = JUMP_INDICATOR.instantiate()

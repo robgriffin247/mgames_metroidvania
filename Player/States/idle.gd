@@ -3,18 +3,21 @@ class_name PlayerStateIdle extends PlayerState
 
 
 func init() -> void:
-	pass
+	return
 
 func enter() -> void:
 	player.animation_player.play("idle")
+	return
 
 	
 func exit() -> void:
-	pass
+	return
 	
 
 func handle_input(event: InputEvent) -> PlayerState:
-	if event.is_action_pressed("jump"):
+	if event.is_action_pressed("attack"):
+		return attack
+	elif event.is_action_pressed("jump"):
 		return jump
 	return next_state
 

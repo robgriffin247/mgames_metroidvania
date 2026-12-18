@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://b0yr1gxchtey1"]
+[gd_scene load_steps=30 format=3 uid="uid://b0yr1gxchtey1"]
 
 [ext_resource type="Script" uid="uid://cg3btxsliv3qj" path="res://Player/Scripts/player.gd" id="1_l8h54"]
 [ext_resource type="Script" uid="uid://bqk077h6dd3gb" path="res://Player/States/idle.gd" id="2_4ntmi"]
@@ -6,9 +6,13 @@
 [ext_resource type="Script" uid="uid://75kk2lw22wok" path="res://Player/States/jump.gd" id="4_k53q1"]
 [ext_resource type="Script" uid="uid://bge2eikdsmox0" path="res://Player/States/fall.gd" id="5_k53q1"]
 [ext_resource type="Script" uid="uid://5ah22wdch3ml" path="res://Player/States/crouch.gd" id="6_fhl08"]
+[ext_resource type="Script" uid="uid://b2x84mlla48jp" path="res://Player/States/attack.gd" id="7_p5o4e"]
 [ext_resource type="Texture2D" uid="uid://pswh4a8lsuu1" path="res://Player/Sprites/hero.png" id="7_vtle1"]
 [ext_resource type="Script" uid="uid://i6fkme2eos2" path="res://Player/Scripts/input_hints.gd" id="8_00tjw"]
+[ext_resource type="Texture2D" uid="uid://botbuyap03o51" path="res://Player/Sprites/weapon_smears.png" id="8_5htga"]
+[ext_resource type="Script" uid="uid://bv4v3d76i7bh0" path="res://Player/player_camera.gd" id="8_x3vf3"]
 [ext_resource type="Texture2D" uid="uid://b0sfemtx20cxe" path="res://Player/Sprites/input_icons.png" id="9_x3vf3"]
+[ext_resource type="Script" uid="uid://cmyq52yic25yl" path="res://General/Scripts/attack_area.gd" id="11_apopc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vtle1"]
 radius = 8.0
@@ -33,6 +37,148 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/AttackSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D/AttackSprite2D:show_behind_parent")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D/AttackSprite2D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_dkpta"]
+resource_name = "attack"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [31, 32, 33]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/AttackSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D/AttackSprite2D:show_behind_parent")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D/AttackSprite2D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_lfmf2"]
+resource_name = "attack_2"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [34, 35, 36]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/AttackSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D/AttackSprite2D:show_behind_parent")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D/AttackSprite2D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_apopc"]
@@ -106,6 +252,8 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_od3ui"]
 _data = {
 &"RESET": SubResource("Animation_od3ui"),
+&"attack": SubResource("Animation_dkpta"),
+&"attack_2": SubResource("Animation_lfmf2"),
 &"crouch": SubResource("Animation_apopc"),
 &"idle": SubResource("Animation_vtle1"),
 &"jump": SubResource("Animation_x3vf3"),
@@ -166,8 +314,11 @@ _data = {
 &"out": SubResource("Animation_gu6f8")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5htga"]
+size = Vector2(56, 20)
+
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
-z_index = 1
+z_index = 2
 collision_layer = 16
 collision_mask = 3
 floor_constant_speed = true
@@ -198,11 +349,21 @@ unique_name_in_owner = true
 script = ExtResource("6_fhl08")
 metadata/_custom_type_script = "uid://muxsmmxo0k0i"
 
+[node name="Attack" type="Node" parent="States"]
+unique_name_in_owner = true
+script = ExtResource("7_p5o4e")
+
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -39)
 texture = ExtResource("7_vtle1")
 hframes = 16
 vframes = 4
+
+[node name="AttackSprite2D" type="Sprite2D" parent="Sprite2D"]
+z_index = -1
+position = Vector2(24, 24)
+texture = ExtResource("8_5htga")
+hframes = 8
 
 [node name="CollisionStand" type="CollisionShape2D" parent="."]
 position = Vector2(0, -23)
@@ -229,6 +390,7 @@ autoplay = "idle"
 process_mode = 3
 position = Vector2(0, -50)
 position_smoothing_speed = 8.0
+script = ExtResource("8_x3vf3")
 
 [node name="InputHints" type="Node2D" parent="."]
 visible = false
@@ -258,3 +420,16 @@ offset_bottom = -48.0
 theme_override_font_sizes/font_size = 10
 text = "label"
 horizontal_alignment = 1
+
+[node name="AttackArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -25)
+collision_layer = 0
+collision_mask = 96
+script = ExtResource("11_apopc")
+metadata/_custom_type_script = "uid://cmyq52yic25yl"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2(28, 0)
+shape = SubResource("RectangleShape2D_5htga")
+debug_color = Color(0.70196074, 0, 0.081344895, 0.41960785)
